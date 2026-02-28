@@ -1,0 +1,9 @@
+﻿prisma/seed.ts(25,18): error TS2353: Object literal may only specify known properties, and 'userId_name' does not exist in type 'SubjectWhereUniqueInput'.
+prisma/seed.ts(30,13): error TS2353: Object literal may only specify known properties, and 'userId' does not exist in type '(Without<SubjectCreateInput, SubjectUncheckedCreateInput> & SubjectUncheckedCreateInput) | (Without<...> & SubjectCreateInput)'.
+prisma/seed.ts(35,18): error TS2353: Object literal may only specify known properties, and 'userId_name' does not exist in type 'SubjectWhereUniqueInput'.
+prisma/seed.ts(40,13): error TS2353: Object literal may only specify known properties, and 'userId' does not exist in type '(Without<SubjectCreateInput, SubjectUncheckedCreateInput> & SubjectUncheckedCreateInput) | (Without<...> & SubjectCreateInput)'.
+prisma/seed.ts(45,18): error TS2353: Object literal may only specify known properties, and 'userId_name' does not exist in type 'SubjectWhereUniqueInput'.
+prisma/seed.ts(50,13): error TS2353: Object literal may only specify known properties, and 'userId' does not exist in type '(Without<SubjectCreateInput, SubjectUncheckedCreateInput> & SubjectUncheckedCreateInput) | (Without<...> & SubjectCreateInput)'.
+src/app/api/attendance/route.ts(59,18): error TS2353: Object literal may only specify known properties, and 'userId' does not exist in type 'SubjectWhereInput'.
+src/app/api/calendar/route.ts(22,18): error TS2353: Object literal may only specify known properties, and 'userId' does not exist in type 'SubjectWhereInput'.
+src/app/api/dashboard/route.ts(29,18): error TS2353: Object literal may only specify known properties, and 'userId' does not exist in type 'SubjectWhereInput'.

@@ -1,0 +1,96 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id             String             @id @default(uuid())
+  name           String
+  email          String             @unique
+  password       String
+  role           String             @default("USER")
+  department     String?
+  semester       Int?
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  classSessions  ClassSession[]
+  attendanceRecs AttendanceRecord[]
+}
+
+model Subject {
+  id            String         @id @default(uuid())
+  name          String         @unique
+  code          String         @unique
+  timetables    Timetable[]
+  classSessions ClassSession[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Timetable {
+  id              String           @id @default(uuid())
+  dayOfWeek       Int              // 0 = Sunday, 1 = Monday, etc.
+  startTime       String           // e.g., "10:00"
+  endTime         String           // e.g., "11:00"
+  type            String           // "Lecture" or "Lab"
+  duration        Int              // 1 or 2 hours
+  subjectId       String
+  subject         Subject          @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  classExceptions ClassException[]
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+}
+
+model ClassSession {
+  id          String             @id @default(uuid())
+  date        DateTime           // Store the date of the session
+  type        String             // "Lecture" or "Lab"
+  duration    Int                // 1 or 2
+  userId      String
+  user        User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subjectId   String
+  subject     Subject            @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  attendance  AttendanceRecord?
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+
+  @@index([userId, date])
+}
+
+model AttendanceRecord {
+  id             String       @id @default(uuid())
+  status         String       // "Present", "Absent"
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  classSessionId String       @unique
+  classSession   ClassSession @relation(fields: [classSessionId], references: [id], onDelete: Cascade)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@index([userId])
+}
+
+model Holiday {
+  id          String   @id @default(uuid())
+  date        DateTime @unique
+  description String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ClassException {
+  id           String    @id @default(uuid())
+  date         DateTime  // Original date of class
+  timetableId  String
+  timetable    Timetable @relation(fields: [timetableId], references: [id], onDelete: Cascade)
+  isCancelled  Boolean   @default(false)
+  isRescheduled Boolean  @default(false)
+  newDate      DateTime? // If rescheduled
+  newStartTime String?
+  newEndTime   String?
+  createdAt    DateTime  @default(now())
+}
